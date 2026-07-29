@@ -7,11 +7,17 @@ on:
 jobs:
   test-windows:
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: package/ego-browser
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install
-      - run: npm test
-      - run: npm run validate:site-skills
+      - name: Install dependencies
+        run: npm install
+      - name: Run test suite
+        run: npm test
+      - name: Validate site skills
+        run: npm run validate:site-skills
