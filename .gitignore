@@ -5,12 +5,10 @@ node_modules/
 dist/
 build/
 out/
-site/
 
 # Environment files
 .env
 .env.*
-*.local
 
 # Logs
 npm-debug.log*
@@ -27,17 +25,12 @@ desktop.ini
 # IDE files
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
 
 # TypeScript
 *.tsbuildinfo
 
-# Coverage & Tests
+# Coverage
 coverage/
-test-results/
-playwright-report/
 
 # Temporary files
 *.tmp
@@ -47,36 +40,15 @@ playwright-report/
 .npm/
 .pnpm-store/
 
-# Windows installer & build files
+# Windows installer/build files
 *.exe
 *.msi
 *.zip
-*.tar
-*.gz
-*.bz2
-*.7z
 
 # Cache
 .cache/
 .eslintcache
 
-# Project specific ignores
-raw_data/
-over_rewrite_candidates/
-Raw*
-preprocessed/
-assignments/
-review_results/
-response_time_test
-agent-home/.pi/agent/skills/*/sites/*
-evals/reports/*
-.agents/skills
-.gitmodules
-issues.md
-browser/
-task/
-test-e2e/
-test/
-!package/ego-browser/test/
-!package/ego-browser/test/*.test.js
-skills/ego-browser/SKILL.zh.md
+# Test artifacts
+test-results/
+playwright-report/

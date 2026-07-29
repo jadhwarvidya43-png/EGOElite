@@ -19,11 +19,14 @@ export function agentWorkspace() {
 }
 
 export function resolvePath(path) {
+  // Expand leading '~' to the user home directory, handling both '/' and '\\' separators
   if (path.startsWith("~")) {
     const home = process.env.HOME || process.env.USERPROFILE || ".";
+    // Remove the leading '~' and any subsequent slashes or backslashes
     const relative = path.slice(1).replace(/^[/\\]+/, "");
     return resolve(home, relative);
   }
+  // For all other paths, fall back to Node's resolve (relative to cwd)
   return resolve(path);
 }
 
