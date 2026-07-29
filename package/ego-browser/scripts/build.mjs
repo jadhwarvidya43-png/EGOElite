@@ -87,7 +87,11 @@ try {
   await embedHelpDocs(bundledCli, join(distDir, "src", "help-runtime.js"));
 
   await cp(skillSourceDir, bundledSkillDir, { recursive: true });
-  await chmod(bundledCli, 0o755);
+  try {
+    await chmod(bundledCli, 0o755);
+  } catch {
+    // Ignore chmod errors on non-POSIX filesystems
+  }
 } finally {
   await lock.close();
   await rm(buildLock, { force: true });

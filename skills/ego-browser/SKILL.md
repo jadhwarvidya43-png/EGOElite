@@ -12,7 +12,7 @@ ego-browser gives AI agents a CLI-accessible Node.js runtime, with built-in help
 
 For setup, install, or connection problems, read `references/install.md`.
 
-Use the `Bash` tool to run all browser operations via `ego-browser nodejs <<'EOF' ... EOF` heredoc. Do not write code to a `.js` file first.
+Run browser operations directly via `ego-browser nodejs`. On POSIX/Bash shells, pass code via `<<'EOF'` heredoc. On Windows PowerShell, pipe heredoc string via `@' ... '@ | ego-browser nodejs`. Do not write code to a `.js` file first.
 
 
 ## Quick start

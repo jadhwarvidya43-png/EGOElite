@@ -20,7 +20,9 @@ export function agentWorkspace() {
 
 export function resolvePath(path) {
   if (path.startsWith("~")) {
-    return resolve(process.env.HOME || process.env.USERPROFILE || ".", path.slice(1));
+    const home = process.env.HOME || process.env.USERPROFILE || ".";
+    const relative = path.slice(1).replace(/^[/\\]+/, "");
+    return resolve(home, relative);
   }
   return resolve(path);
 }

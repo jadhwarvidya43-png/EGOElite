@@ -1,64 +1,66 @@
-# macOS
-.DS_Store
-
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-.Python
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-.coverage.*
-htmlcov/
-
-# Virtual environments
-.venv/
-venv/
-env/
-ENV/
-
-# Jupyter
-.ipynb_checkpoints/
-
-# Build artifacts
-build/
-dist/
-site/
-*.egg-info/
-.eggs/
-
-# Node / Next.js
+# Dependencies
 node_modules/
-.next/
-out/
-coverage/
 
-# Environment and local config
+# Build output
+dist/
+build/
+out/
+site/
+
+# Environment files
 .env
 .env.*
 *.local
 
-# IDE / Editor
-.idea/
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
 .vscode/
+.idea/
 *.swp
 *.swo
 *~
 
-# Logs
-*.log
+# TypeScript
+*.tsbuildinfo
 
-# Archives
+# Coverage & Tests
+coverage/
+test-results/
+playwright-report/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Package manager
+.npm/
+.pnpm-store/
+
+# Windows installer & build files
+*.exe
+*.msi
 *.zip
 *.tar
 *.gz
 *.bz2
 *.7z
 
-# raw data — original session data and unprocessed exports, not for version control
+# Cache
+.cache/
+.eslintcache
+
+# Project specific ignores
 raw_data/
 over_rewrite_candidates/
 Raw*
@@ -66,13 +68,10 @@ preprocessed/
 assignments/
 review_results/
 response_time_test
-
 agent-home/.pi/agent/skills/*/sites/*
-
 evals/reports/*
 .agents/skills
 .gitmodules
-
 issues.md
 browser/
 task/
@@ -80,5 +79,4 @@ test-e2e/
 test/
 !package/ego-browser/test/
 !package/ego-browser/test/*.test.js
-# Translated skill (local only)
 skills/ego-browser/SKILL.zh.md

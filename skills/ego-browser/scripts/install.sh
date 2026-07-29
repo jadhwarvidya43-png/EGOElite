@@ -213,7 +213,19 @@ install_ego_lite() {
 }
 
 main() {
-	[ "$(uname -s)" = "Darwin" ] || die "this script only supports macOS"
+	case "$(uname -s)" in
+		CYGWIN*|MINGW*|MSYS*|Windows_NT*)
+			log "Windows environment detected."
+			log "Please run the PowerShell setup script:"
+			log "  powershell -ExecutionPolicy Bypass -File skills/ego-browser/scripts/install.ps1"
+			exit 1
+			;;
+		Darwin)
+			;;
+		*)
+			die "this script supports macOS (and Windows via install.ps1)"
+			;;
+	esac
 
 	# Install first if not present; otherwise use the ego-browser bundled inside the app.
 	installed_app_path=$(find_ego_lite_app || true)

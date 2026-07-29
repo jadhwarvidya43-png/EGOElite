@@ -6,9 +6,9 @@ The ego-browser skill depends on the ego lite browser: the `ego-browser` command
 
 ego lite website: https://lite.ego.app/
 
-## Install steps (macOS only)
+## Install steps (macOS)
 
-The install script lives at `scripts/install.sh` in this skill and supports macOS only. It will:
+The install script lives at `scripts/install.sh` in this skill and supports macOS. It will:
 
 - Download the ego lite installer (a DMG) for your CPU architecture (arm64 / x64).
 - Install `ego lite.app` to `/Applications` (falling back to `~/Applications` when needed).
@@ -21,36 +21,55 @@ Run the script (use the script's actual path under this skill's directory):
 sh skills/ego-browser/scripts/install.sh
 ```
 
-After installing, the script opens the ego lite app directly. If ego lite is already installed, the script skips the download and opens the app directly.
+## Install steps (Windows)
 
-After the script opens the ego lite app, the user completes the first-run onboarding in the app:
+The Windows installer script lives at `scripts/install.ps1`. Run it via PowerShell:
 
-- Choose to import data from Chrome or another browser as needed.
-- Onboarding registers the `ego-browser` command on the PATH (usually under `~/.local/bin`).
+```powershell
+powershell -ExecutionPolicy Bypass -File skills/ego-browser/scripts/install.ps1
+```
 
-Onboarding is a step the user completes in the GUI. After the script opens ego lite, wait for the user to confirm they've finished onboarding before continuing.
+It will:
+- Check for an existing `ego lite` installation under `%LOCALAPPDATA%\Programs` or `%ProgramFiles%`.
+- Download and run the `egolite-setup.exe` installer if not present.
+- Launch `ego lite.exe`.
+- Verify `%USERPROFILE%\.local\bin` is on the session PATH.
 
 ## After installing: confirm `ego-browser` is available
 
 Once the user has finished onboarding, confirm the command is ready:
 
+### macOS / Linux / Git Bash:
 ```bash
 command -v ego-browser
 ```
 
-If it reports that the command isn't found, `~/.local/bin` is most likely not on the current PATH. Fix it temporarily and retry:
-
-```bash
-export PATH="$HOME/.local/bin:$PATH"
-command -v ego-browser
+### Windows PowerShell:
+```powershell
+Get-Command ego-browser
 ```
 
-Once the command exists, verify the runtime with a minimal heredoc:
+If it reports that the command isn't found, `~/.local/bin` (or `%USERPROFILE%\.local\bin`) is most likely not on the current PATH.
 
+Once the command exists, verify the runtime with a minimal command:
+
+### macOS / Linux:
 ```bash
 ego-browser nodejs <<'EOF'
 console.log('ego-browser ready')
 EOF
+```
+
+### Windows PowerShell:
+```powershell
+@'
+console.log('ego-browser ready')
+'@ | ego-browser nodejs
+```
+
+### Windows Command Prompt (CMD):
+```cmd
+echo console.log('ego-browser ready') | ego-browser nodejs
 ```
 
 Printing `ego-browser ready` means the environment is ready.
@@ -61,7 +80,6 @@ Once the environment is ready, return to the user's original task and continue w
 
 ## Troubleshooting
 
-- **Not macOS**: the script supports macOS only (`uname -s` is `Darwin`). On other platforms, have the user download and install from the ego lite website at https://lite.ego.app/.
-- **Download failed**: the script retries 3 times automatically; if it still fails, it's usually a network issue — have the user check their network and retry.
-- **Gatekeeper still blocks it**: the script already tries to strip quarantine; if the first launch is still blocked, have the user allow ego lite manually under System Settings → Privacy & Security.
-- **Command still unavailable after onboarding**: confirm `~/.local/bin` is on the PATH (see above); or have the user reopen ego lite, finish onboarding, and retry.
+- **Download failed**: verify network connectivity and retry, or download the installer manually from https://lite.ego.app/.
+- **Gatekeeper blocks launch (macOS)**: the script strips quarantine automatically; if blocked, allow ego lite under System Settings → Privacy & Security.
+- **Command still unavailable after onboarding**: confirm `~/.local/bin` or `%USERPROFILE%\.local\bin` is on PATH; or reopen ego lite to complete onboarding.
